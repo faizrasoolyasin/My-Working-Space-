@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- =========================================================================
+     ہیڈ سیکشن یہاں سے شروع ہوتا ہے (ویب سائٹ کا ٹائٹل اور سی ایس ایس اسٹائلنگ)
+     ========================================================================= -->
+<head>
+    <!-- ویب سائٹ کی بنیادی سیٹنگز اور موبائل اسکرین ایڈجسٹمنٹ شروع -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faiz Rasool | Creative Technologist, App & Web Developer</title>
+    <!-- ویب سائٹ کی بنیادی سیٹنگز اور موبائل اسکرین ایڈجسٹمنٹ ختم -->
+
+    <!-- =====================================================================
+         سی ایس ایس (CSS) اسٹائلنگ یہاں سے شروع ہوتی ہے (سیاہ اور سنہری لگژری تھیم)
+         ===================================================================== -->
+    <style>
+        /* بنیادی رنگوں اور فونٹس کی سیٹنگ یہاں سے شروع ہوتی ہے */
+        :root {
+            --bg-obsidian: #09090B;
+            --bg-charcoal: #121216;
+            --bg-surface: #18181F;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-bright: rgba(245, 208, 97, 0.65);
+            --gold-primary: #D4AF37;
+            --gold-light: #F5D061;
+            --gold-dark: #AA771C;
+            --text-white: #F8FAFC;
+            --text-muted: #A1A1AA;
+            --emerald: #10B981;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* بنیادی رنگوں اور فونٹس کی سیٹنگ یہاں ختم ہوتی ہے */
+
+        /* پوری ویب سائٹ کے پیج اور اسکرولنگ کا اسٹائل شروع */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-white);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+                radial-gradient(circle at 10% 60%, rgba(170, 119, 28, 0.08) 0%, transparent 45%);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+        /* پوری ویب سائٹ کے پیج اور اسکرولنگ کا اسٹائل ختم */
+
+        /* مرکزی کنٹینر (صفحے کی چوڑائی کنٹرول کرنے والا کوڈ) شروع */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* مرکزی کنٹینر ختم */
+
+        /* سنہری گریڈینٹ ٹیکسٹ ایفیکٹ کا اسٹائل شروع */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 50%, #AA771C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* سنہری گریڈینٹ ٹیکسٹ ایفیکٹ کا اسٹائل ختم */
+
+        /* اوپری نیویگیشن بار (Navbar) کا اسٹائل شروع */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 9, 11, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 14px 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-monogram {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 60%, #AA771C 100%);
+            color: #09090B;
+            font-weight: 900;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text-white);
+            display: block;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: var(--gold-primary);
+            font-weight: 600;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #D4D4D8;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .btn-gold-sm {
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 55%, #AA771C 100%);
+            color: #09090B;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-gold-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(245, 208, 97, 0.45);
+        }
+        /* اوپری نیویگیشن بار (Navbar) کا اسٹائل ختم */
+
+        /* ہیرو سیکشن اور گول پروفائل پکچر کا اسٹائل شروع */
+        .hero-section {
+            padding: 64px 0 56px;
+            text-align: center;
+        }
+
+        .profile-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .profile-ring {
+            width: 176px;
+            height: 176px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 50%, #AA771C 100%);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.35);
+            position: relative;
+        }
+
+        .profile-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background-color: var(--bg-charcoal);
+            border: 3px solid var(--bg-obsidian);
+        }
+
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--emerald);
+            box-shadow: 0 0 8px var(--emerald);
+        }
+
+        .hero-name {
+            font-family: var(--font-heading);
+            font-size: clamp(38px, 6vw, 66px);
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .hero-tagline {
+            font-size: clamp(15px, 2vw, 19px);
+            color: #E4E4E7;
+            max-width: 780px;
+            margin: 0 auto 26px;
+            font-weight: 500;
+        }
+
+        .hero-tagline span {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 820px;
+            margin: 0 auto 32px;
+        }
+
+        .skill-pill {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 12px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 44px;
+        }
+
+        .btn-primary-gold {
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 50%, #AA771C 100%);
+            color: #09090B;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 15px 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.35);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(245, 208, 97, 0.5);
+        }
+
+        .btn-outline-gold {
+            background: var(--bg-surface);
+            color: var(--text-white);
+            border: 1px solid var(--border-gold-bright);
+            font-weight: 700;
+            font-size: 15px;
+            padding: 15px 30px;
+            border-radius: 14px;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(212, 175, 55, 0.14);
+            color: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 20px 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item:nth-child(2) {
+            border-left: 1px solid var(--border-gold);
+            border-right: 1px solid var(--border-gold);
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        /* ہیرو سیکشن اور گول پروفائل پکچر کا اسٹائل ختم */
+
+        /* تمام سیکشنز کے عنوانات (Headings) کا اسٹائل شروع */
+        .section-block {
+            padding: 64px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 42px;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-primary);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+        /* تمام سیکشنز کے عنوانات (Headings) کا اسٹائل ختم */
+
+        /* پورٹ فولیو کیٹیگری ٹیبز اور پروجیکٹ کارڈز کا اسٹائل شروع */
+        .tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .filter-tab {
+            background: var(--bg-charcoal);
+            color: #D4D4D8;
+            border: 1px solid var(--border-gold);
+            padding: 11px 20px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, #F5D061 0%, #D4AF37 100%);
+            color: #09090B;
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 26px;
+        }
+
+        .project-card {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-gold-bright);
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.75), 0 0 22px rgba(212, 175, 55, 0.16);
+        }
+
+        .project-thumb {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            background: #0D0D11;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .project-card:hover .project-thumb img {
+            transform: scale(1.05);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(9, 9, 11, 0.88);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .project-body {
+            padding: 22px;
+        }
+
+        .project-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 8px;
+            transition: color 0.25s ease;
+        }
+
+        .project-card:hover .project-title {
+            color: var(--gold-light);
+        }
+
+        .project-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .project-footer {
+            padding: 14px 22px;
+            border-top: 1px solid rgba(212, 175, 55, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--gold-primary);
+        }
+        /* پورٹ فولیو کیٹیگری ٹیبز اور پروجیکٹ کارڈز کا اسٹائل ختم */
+
+        /* خدمات (Services) کے کارڈز کا اسٹائل شروع */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 22px;
+        }
+
+        .service-card {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            padding: 26px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-gold-bright);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #F5D061 0%, #AA771C 100%);
+            color: #09090B;
+            font-weight: 900;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+        /* خدمات (Services) کے کارڈز کا اسٹائل ختم */
+
+        /* کسٹمر ریویوز اور اسٹار ریٹنگ سیکشن کا اسٹائل شروع */
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .luxury-panel {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #E4E4E7;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #09090B;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--text-white);
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.25s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-light);
+        }
+
+        .star-picker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #09090B;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+
+        .stars-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .star-btn {
+            background: transparent;
+            font-size: 24px;
+            color: var(--gold-light);
+            transition: transform 0.2s ease;
+            line-height: 1;
+        }
+
+        .star-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .star-btn.inactive {
+            color: #3F3F46;
+        }
+
+        .rating-summary-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 16px 22px;
+            margin-bottom: 18px;
+        }
+
+        .reviews-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .review-card {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F5D061, #AA771C);
+            color: #09090B;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .review-stars {
+            color: var(--gold-light);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: #D4D4D8;
+            line-height: 1.55;
+        }
+        /* کسٹمر ریویوز اور اسٹار ریٹنگ سیکشن کا اسٹائل ختم */
+
+        /* رابطہ (Contact) سیکشن اور فوٹر کا اسٹائل شروع */
+        .contact-box {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 44px 32px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .contact-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 22px;
+            transition: all 0.25s ease;
+            display: block;
+        }
+
+        .contact-card:hover {
+            border-color: var(--gold-light);
+            transform: translateY(-4px);
+        }
+
+        .contact-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #F5D061 0%, #AA771C 100%);
+            color: #09090B;
+            font-weight: 900;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-white);
+            word-break: break-word;
+        }
+
+        .footer-bar {
+            border-top: 1px solid var(--border-gold);
+            padding-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        /* رابطہ (Contact) سیکشن اور فوٹر کا اسٹائل ختم */
+
+        /* پروجیکٹ کی بڑی تصویر دیکھنے والے پاپ اپ (Modal) کا اسٹائل شروع */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-charcoal);
+            border: 1px solid var(--border-gold-bright);
+            border-radius: 24px;
+            max-width: 720px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(9, 9, 11, 0.85);
+            color: var(--text-white);
+            border: 1px solid var(--border-gold);
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--gold-primary);
+            color: #09090B;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            display: block;
+            background: #09090B;
+        }
+
+        .modal-content {
+            padding: 24px;
+        }
+        /* پروجیکٹ کی بڑی تصویر دیکھنے والے پاپ اپ (Modal) کا اسٹائل ختم */
+
+        /* نوٹیفکیشن پیغام (Toast) کا اسٹائل شروع */
+        .toast-box {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--bg-charcoal);
+            border: 1px solid var(--gold-light);
+            color: var(--text-white);
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+            z-index: 300;
+            display: none;
+        }
+
+        .toast-box.show {
+            display: block;
+        }
+        /* نوٹیفکیشن پیغام (Toast) کا اسٹائل ختم */
+
+        /* موبائل اسکرین کے لیے رسپانسیو سیٹنگز شروع */
+        @media (max-width: 860px) {
+            .nav-links {
+                display: none;
+            }
+            .reviews-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* موبائل اسکرین کے لیے رسپانسیو سیٹنگز ختم */
+    </style>
+    <!-- =====================================================================
+         سی ایس ایس (CSS) اسٹائلنگ یہاں ختم ہوتی ہے
+         ===================================================================== -->
+</head>
+<!-- =========================================================================
+     ہیڈ سیکشن یہاں ختم ہوتا ہے
+     ========================================================================= -->
+
+<!-- =========================================================================
+     باڈی سیکشن یہاں سے شروع ہوتا ہے (ویب سائٹ کا اصل ظاہری حصہ)
+     ========================================================================= -->
+<body>
+
+    <!-- نوٹیفکیشن پیغام دکھانے والا باکس شروع -->
+    <div id="toast-notification" class="toast-box"></div>
+    <!-- نوٹیفکیشن پیغام دکھانے والا باکس ختم -->
+
+    <!-- =====================================================================
+         اوپری نیویگیشن بار (Header / Navbar) کا کوڈ یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <!-- برانڈ لوگو اور نام کا کوڈ شروع -->
+            <a href="#home" class="brand-logo">
+                <div class="brand-monogram">FR</div>
+                <div>
+                    <span class="brand-title">Faiz Rasool</span>
+                    <span class="brand-subtitle">AI Creator • App & Web Developer</span>
+                </div>
+            </a>
+            <!-- برانڈ لوگو اور نام کا کوڈ ختم -->
+
+            <!-- نیویگیشن لنکس کا کوڈ شروع -->
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#services">Services</a>
+                <a href="#reviews">Client Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <!-- نیویگیشن لنکس کا کوڈ ختم -->
+
+            <!-- ہیڈر میں رابطہ بٹن کا کوڈ شروع -->
+            <a href="#contact" class="btn-gold-sm">Hire Me</a>
+            <!-- ہیڈر میں رابطہ بٹن کا کوڈ ختم -->
+        </div>
+    </header>
+    <!-- =====================================================================
+         اوپری نیویگیشن بار (Header / Navbar) کا کوڈ یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+    <!-- =====================================================================
+         ہیرو سیکشن (گول پروفائل پکچر اور نام) کا کوڈ یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <section id="home" class="hero-section">
+        <div class="container">
+
+            <!-- =============================================================
+                 گول پروفائل پکچر کا کوڈ یہاں سے شروع ہوتا ہے
+                 اپنی تصویر لگانے کے لیے نیچے src="..." کے اندر اپنی تصویر کا لنک یا فائل کا نام لکھیں
+                 ============================================================= -->
+            <div class="profile-wrapper">
+                <div class="profile-ring">
+                    <img 
+                        id="profile-photo"
+                        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2318181F'/%3E%3Cstop offset='100%25' stop-color='%2309090B'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F5D061'/%3E%3Cstop offset='50%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%23AA771C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23bg)'/%3E%3Ccircle cx='200' cy='150' r='68' fill='url(%23gold)' opacity='0.9'/%3E%3Cpath d='M85 365 C85 280, 315 280, 315 365 Z' fill='url(%23gold)' opacity='0.85'/%3E%3Ctext x='200' y='385' font-family='Georgia, serif' font-size='22' font-weight='bold' fill='%23F5D061' text-anchor='middle'%3EFAIZ RASOOL%3C/text%3E%3C/svg%3E"
+                        alt="Faiz Rasool Profile Picture"
+                    >
+                </div>
+            </div>
+            <!-- =============================================================
+                 گول پروفائل پکچر کا کوڈ یہاں ختم ہوتا ہے
+                 ============================================================= -->
+
+            <!-- دستیابی کا بیج شروع -->
+            <div class="availability-badge">
+                <span class="status-dot"></span>
+                <span>Available for Custom Projects & Freelance Work</span>
+            </div>
+            <!-- دستیابی کا بیج ختم -->
+
+            <!-- مرکزی نام (Faiz Rasool) کا کوڈ یہاں سے شروع ہوتا ہے -->
+            <h1 class="hero-name gold-gradient-text">Faiz Rasool</h1>
+            <!-- مرکزی نام (Faiz Rasool) کا کوڈ یہاں ختم ہوتا ہے -->
+
+            <!-- پیشہ ورانہ تعارف کا کوڈ شروع -->
+            <p class="hero-tagline">
+                Delivering high-performance digital solutions and creative designs — specializing in 
+                <span>AI Creations</span>, 
+                <span>Offline Pharmacy & Shop Inventory Apps</span>, 
+                <span>Website Design & Development</span>, 
+                <span>Social Media Posters</span>, and 
+                <span>Excel Automation</span>.
+            </p>
+            <!-- پیشہ ورانہ تعارف کا کوڈ ختم -->
+
+            <!-- مہارتوں کے بیجز (Skill Pills) کا کوڈ شروع -->
+            <div class="skill-pills">
+                <span class="skill-pill">AI Creation</span>
+                <span class="skill-pill">Offline Pharmacy Inventory Apps</span>
+                <span class="skill-pill">Offline Shop Inventory Apps</span>
+                <span class="skill-pill">Web Design & Development</span>
+                <span class="skill-pill">Graphic Design & Social Posters</span>
+                <span class="skill-pill">Excel Automation</span>
+            </div>
+            <!-- مہارتوں کے بیجز (Skill Pills) کا کوڈ ختم -->
+
+            <!-- ہیرو سیکشن کے بٹنوں کا کوڈ شروع -->
+            <div class="hero-actions">
+                <a href="#portfolio" class="btn-primary-gold">Explore My Work</a>
+                <a id="hero-whatsapp-link" href="#contact" class="btn-outline-gold">Contact on WhatsApp</a>
+            </div>
+            <!-- ہیرو سیکشن کے بٹنوں کا کوڈ ختم -->
+
+            <!-- کارکردگی کے اعدادوشمار (Stats Bar) کا کوڈ شروع -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Projects Completed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Client Satisfaction</span>
+                </div>
+                <div class="stat-item">
+                    <span id="hero-rating-badge" class="stat-number">5.0 ★</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+            </div>
+            <!-- کارکردگی کے اعدادوشمار (Stats Bar) کا کوڈ ختم -->
+
+        </div>
+    </section>
+    <!-- =====================================================================
+         ہیرو سیکشن کا کوڈ یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+    <!-- =====================================================================
+         پورٹ فولیو سیکشن (کام کی تصاویر اور کیٹیگری ٹیبز) یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <section id="portfolio" class="section-block">
+        <div class="container">
+            
+            <!-- پورٹ فولیو سیکشن کی ہیڈنگ شروع -->
+            <div class="section-header">
+                <span class="section-kicker">Portfolio Showcase</span>
+                <h2 class="section-title">My Featured Work & Projects</h2>
+                <p class="section-subtitle">Click any category tab below to view my completed projects across AI, Offline Apps, Websites, Graphics, and Excel</p>
+            </div>
+            <!-- پورٹ فولیو سیکشن کی ہیڈنگ ختم -->
+
+            <!-- کیٹیگری فلٹر ٹیبز کے بٹن یہاں سے شروع ہوتے ہیں -->
+            <div class="tabs-container" id="portfolio-tabs">
+                <button type="button" class="filter-tab active" data-category="all">All Work</button>
+                <button type="button" class="filter-tab" data-category="ai">AI Creations</button>
+                <button type="button" class="filter-tab" data-category="apps">Apps (Pharmacy & Shop Inventory)</button>
+                <button type="button" class="filter-tab" data-category="websites">Websites</button>
+                <button type="button" class="filter-tab" data-category="graphics">Social Posters & Graphics</button>
+                <button type="button" class="filter-tab" data-category="excel">Excel Solutions</button>
+            </div>
+            <!-- کیٹیگری فلٹر ٹیبز کے بٹن یہاں ختم ہوتے ہیں -->
+
+            <!-- پروجیکٹ کارڈز دکھانے والا گرڈ (JavaScript سے خودکار بھرتا ہے) شروع -->
+            <div id="projects-grid" class="projects-grid"></div>
+            <!-- پروجیکٹ کارڈز دکھانے والا گرڈ ختم -->
+
+        </div>
+    </section>
+    <!-- =====================================================================
+         پورٹ فولیو سیکشن یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+    <!-- =====================================================================
+         خدمات (Services) کا سیکشن یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <section id="services" class="section-block">
+        <div class="container">
+            
+            <!-- سروسز سیکشن کی ہیڈنگ شروع -->
+            <div class="section-header">
+                <span class="section-kicker">What I Offer</span>
+                <h2 class="section-title">Professional Services</h2>
+                <p class="section-subtitle">Click any service card to view related projects in my portfolio</p>
+            </div>
+            <!-- سروسز سیکشن کی ہیڈنگ ختم -->
+
+            <!-- سروسز کے کارڈز کا گرڈ شروع -->
+            <div class="services-grid">
+                
+                <!-- سروس 1: AI Creation شروع -->
+                <div class="service-card" data-jump-category="ai">
+                    <div class="service-icon">AI</div>
+                    <h3>AI Creation</h3>
+                    <p>High-resolution AI artwork, commercial product visuals, concept illustrations, and modern digital branding assets.</p>
+                </div>
+                <!-- سروس 1: AI Creation ختم -->
+
+                <!-- سروس 2: Offline Pharmacy Inventory Apps شروع -->
+                <div class="service-card" data-jump-category="apps">
+                    <div class="service-icon">RX</div>
+                    <h3>Offline Pharmacy Inventory Apps</h3>
+                    <p>Fast, 100% offline pharmacy inventory & billing software with medicine batch tracking, expiry alerts, and instant POS receipts.</p>
+                </div>
+                <!-- سروس 2: Offline Pharmacy Inventory Apps ختم -->
+
+                <!-- سروس 3: Offline Shop Inventory Apps شروع -->
+                <div class="service-card" data-jump-category="apps">
+                    <div class="service-icon">POS</div>
+                    <h3>Offline Shop Inventory Apps</h3>
+                    <p>Reliable offline inventory & sales management applications for retail stores and wholesalers — zero internet required.</p>
+                </div>
+                <!-- سروس 3: Offline Shop Inventory Apps ختم -->
+
+                <!-- سروس 4: Website Design & Development شروع -->
+                <div class="service-card" data-jump-category="websites">
+                    <div class="service-icon">WEB</div>
+                    <h3>Website Design & Development</h3>
+                    <p>Modern, responsive business websites, e-commerce storefronts, and personal portfolios built for speed and elegance.</p>
+                </div>
+                <!-- سروس 4: Website Design & Development ختم -->
+
+                <!-- سروس 5: Graphic Design & Social Posters شروع -->
+                <div class="service-card" data-jump-category="graphics">
+                    <div class="service-icon">ART</div>
+                    <h3>Graphic Design & Social Posters</h3>
+                    <p>Eye-catching social media posters, marketing banners, flyers, and brand identity graphics tailored for business growth.</p>
+                </div>
+                <!-- سروس 5: Graphic Design & Social Posters ختم -->
+
+                <!-- سروس 6: Excel Solutions & Automation شروع -->
+                <div class="service-card" data-jump-category="excel">
+                    <div class="service-icon">XLS</div>
+                    <h3>Excel Work & Automation</h3>
+                    <p>Automated Excel spreadsheets, dynamic financial dashboards, stock ledgers, invoice generators, and data reports.</p>
+                </div>
+                <!-- سروس 6: Excel Solutions & Automation ختم -->
+
+            </div>
+            <!-- سروسز کے کارڈز کا گرڈ ختم -->
+
+        </div>
+    </section>
+    <!-- =====================================================================
+         خدمات (Services) کا سیکشن یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+    <!-- =====================================================================
+         کسٹمر ریویوز اور اسٹار ریٹنگ کا سیکشن یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <section id="reviews" class="section-block">
+        <div class="container">
+            
+            <!-- ریویوز سیکشن کی ہیڈنگ شروع -->
+            <div class="section-header">
+                <span class="section-kicker">Client Testimonials</span>
+                <h2 class="section-title">Customer Reviews & Ratings</h2>
+                <p class="section-subtitle">Share your feedback and rate your experience working with Faiz Rasool</p>
+            </div>
+            <!-- ریویوز سیکشن کی ہیڈنگ ختم -->
+
+            <div class="reviews-layout">
+                
+                <!-- نیا ریویو لکھنے اور ریٹنگ دینے والا فارم شروع -->
+                <div class="luxury-panel">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 6px; color: var(--gold-light);">Write a Review & Rate</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Your feedback helps future clients discover the quality of my work.</p>
+
+                    <form id="review-form">
+                        <!-- کسٹمر کا نام لکھنے کا خانہ شروع -->
+                        <div class="form-group">
+                            <label class="form-label" for="reviewer-name">Your Name *</label>
+                            <input type="text" id="reviewer-name" class="form-control" required placeholder="e.g., Bilal Ahmed / David Miller">
+                        </div>
+                        <!-- کسٹمر کا نام لکھنے کا خانہ ختم -->
+
+                        <!-- سروس منتخب کرنے کا خانہ شروع -->
+                        <div class="form-group">
+                            <label class="form-label" for="reviewer-service">Service Provided</label>
+                            <select id="reviewer-service" class="form-control">
+                                <option value="AI Creation">AI Creation</option>
+                                <option value="Offline Pharmacy Inventory App">Offline Pharmacy Inventory App</option>
+                                <option value="Offline Shop Inventory App">Offline Shop Inventory App</option>
+                                <option value="Website Design & Development">Website Design & Development</option>
+                                <option value="Social Poster & Graphic Design">Social Poster & Graphic Design</option>
+                                <option value="Excel Solutions">Excel Solutions</option>
+                            </select>
+                        </div>
+                        <!-- سروس منتخب کرنے کا خانہ ختم -->
+
+                        <!-- 1 سے 5 اسٹار ریٹنگ منتخب کرنے کا کوڈ شروع -->
+                        <div class="form-group">
+                            <label class="form-label">Select Star Rating *</label>
+                            <div class="star-picker">
+                                <div class="stars-row" id="star-buttons">
+                                    <button type="button" class="star-btn" data-value="1">★</button>
+                                    <button type="button" class="star-btn" data-value="2">★</button>
+                                    <button type="button" class="star-btn" data-value="3">★</button>
+                                    <button type="button" class="star-btn" data-value="4">★</button>
+                                    <button type="button" class="star-btn" data-value="5">★</button>
+                                </div>
+                                <span id="star-label" style="font-size: 12.5px; font-weight: 700; color: var(--gold-light);">5.0 (Excellent)</span>
+                            </div>
+                            <input type="hidden" id="selected-rating" value="5">
+                        </div>
+                        <!-- 1 سے 5 اسٹار ریٹنگ منتخب کرنے کا کوڈ ختم -->
+
+                        <!-- کمنٹ لکھنے کا خانہ شروع -->
+                        <div class="form-group">
+                            <label class="form-label" for="reviewer-comment">Your Review *</label>
+                            <textarea id="reviewer-comment" class="form-control" rows="3" required placeholder="Share your experience working with Faiz Rasool..."></textarea>
+                        </div>
+                        <!-- کمنٹ لکھنے کا خانہ ختم -->
+
+                        <!-- ریویو جمع کرانے کا بٹن شروع -->
+                        <button type="submit" class="btn-primary-gold" style="width: 100%; justify-content: center;">Submit Review</button>
+                        <!-- ریویو جمع کرانے کا بٹن ختم -->
+                    </form>
+                </div>
+                <!-- نیا ریویو لکھنے اور ریٹنگ دینے والا فارم ختم -->
+
+                <!-- کسٹمرز کے دیے گئے ریویوز دکھانے والا حصہ شروع -->
+                <div>
+                    <!-- مجموعی ریٹنگ بار شروع -->
+                    <div class="rating-summary-bar">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <span id="avg-rating-number" style="font-size: 28px; font-weight: 900; color: var(--gold-light);">5.0</span>
+                            <div>
+                                <div style="color: var(--gold-light); font-size: 14px;">★★★★★</div>
+                                <span id="review-count-text" style="font-size: 12px; color: var(--text-muted);">Based on 3 verified client reviews</span>
+                            </div>
+                        </div>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--emerald); background: rgba(16, 185, 129, 0.12); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.25);">Verified Feedback</span>
+                    </div>
+                    <!-- مجموعی ریٹنگ بار ختم -->
+
+                    <!-- ریویوز کارڈز کی فہرست شروع -->
+                    <div id="reviews-list" class="reviews-stack"></div>
+                    <!-- ریویوز کارڈز کی فہرست ختم -->
+                </div>
+                <!-- کسٹمرز کے دیے گئے ریویوز دکھانے والا حصہ ختم -->
+
+            </div>
+
+        </div>
+    </section>
+    <!-- =====================================================================
+         کسٹمر ریویوز اور اسٹار ریٹنگ کا سیکشن یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+    <!-- =====================================================================
+         رابطہ (Contact Information) اور فوٹر سیکشن یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <section id="contact" class="section-block">
+        <div class="container">
+            <div class="contact-box">
+                
+                <!-- رابطہ سیکشن کی ہیڈنگ شروع -->
+                <div class="section-header" style="margin-bottom: 34px;">
+                    <span class="section-kicker">Get In Touch</span>
+                    <h2 class="section-title">Contact Faiz Rasool</h2>
+                    <p class="section-subtitle">Reach out directly via WhatsApp, Email, or Phone to discuss your project requirements</p>
+                </div>
+                <!-- رابطہ سیکشن کی ہیڈنگ ختم -->
+
+                <!-- رابطے کے کارڈز (واٹس ایپ، ای میل، فون، لوکیشن) یہاں سے شروع ہوتے ہیں -->
+                <div class="contact-grid">
+                    
+                    <!-- واٹس ایپ رابطہ کارڈ شروع -->
+                    <a id="card-whatsapp-link" href="https://wa.me/923000000000" target="_blank" class="contact-card">
+                        <div class="contact-icon-box">WA</div>
+                        <span class="contact-label">WhatsApp</span>
+                        <span id="card-whatsapp-text" class="contact-value">+92 300 0000000</span>
+                    </a>
+                    <!-- واٹس ایپ رابطہ کارڈ ختم -->
+
+                    <!-- ای میل رابطہ کارڈ شروع -->
+                    <a id="card-email-link" href="mailto:faizrasool.work@gmail.com" class="contact-card">
+                        <div class="contact-icon-box">@</div>
+                        <span class="contact-label">Email Address</span>
+                        <span id="card-email-text" class="contact-value">faizrasool.work@gmail.com</span>
+                    </a>
+                    <!-- ای میل رابطہ کارڈ ختم -->
+
+                    <!-- فون کال رابطہ کارڈ شروع -->
+                    <a id="card-phone-link" href="tel:+923000000000" class="contact-card">
+                        <div class="contact-icon-box">TEL</div>
+                        <span class="contact-label">Direct Phone</span>
+                        <span id="card-phone-text" class="contact-value">+92 300 0000000</span>
+                    </a>
+                    <!-- فون کال رابطہ کارڈ ختم -->
+
+                    <!-- دستیابی اور سوشل میڈیا کارڈ شروع -->
+                    <div class="contact-card">
+                        <div class="contact-icon-box">PRO</div>
+                        <span class="contact-label">Availability</span>
+                        <span id="card-location-text" class="contact-value">Available Worldwide (Remote & Local)</span>
+                    </div>
+                    <!-- دستیابی اور سوشل میڈیا کارڈ ختم -->
+
+                </div>
+                <!-- رابطے کے کارڈز یہاں ختم ہوتے ہیں -->
+
+                <!-- فوٹر کاپی رائٹ بار شروع -->
+                <div class="footer-bar">
+                    <p>© 2026 <strong style="color: var(--gold-light);">Faiz Rasool</strong>. All Rights Reserved.</p>
+                    <p>AI Creation • Offline Inventory Apps • Web & Graphic Design • Excel Solutions</p>
+                </div>
+                <!-- فوٹر کاپی رائٹ بار ختم -->
+
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================================
+         رابطہ (Contact Information) اور فوٹر سیکشن یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+    <!-- =====================================================================
+         پروجیکٹ کی بڑی تصویر دکھانے والا پاپ اپ (Modal) یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <div id="project-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <button type="button" id="modal-close-btn" class="modal-close">✕</button>
+            <img id="modal-img" class="modal-image" src="" alt="Project Full View">
+            <div class="modal-content">
+                <span id="modal-badge" style="display: inline-block; font-size: 11px; font-weight: 800; color: var(--gold-light); background: rgba(212, 175, 55, 0.15); border: 1px solid var(--border-gold); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;"></span>
+                <h3 id="modal-title" style="font-size: 22px; font-weight: 800; color: var(--text-white); margin-bottom: 8px;"></h3>
+                <p id="modal-desc" style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px;"></p>
+                <a href="#contact" id="modal-order-btn" class="btn-gold-sm">Request a Similar Project</a>
+            </div>
+        </div>
+    </div>
+    <!-- =====================================================================
+         پروجیکٹ کی بڑی تصویر دکھانے والا پاپ اپ (Modal) یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+    <!-- =====================================================================
+         جاوا اسکرپٹ (JavaScript) کوڈ یہاں سے شروع ہوتا ہے
+         ===================================================================== -->
+    <script>
+        /* ===================================================================
+           1. رابطہ کی معلومات (Contact Details) کی سیٹنگ یہاں سے شروع ہوتی ہے
+           اپنا واٹس ایپ نمبر، ای میل اور فون نمبر یہاں تبدیل کریں، پوری ویب سائٹ پر خودکار اپڈیٹ ہو جائے گا
+           =================================================================== */
+        const CONTACT_INFO = {
+            whatsapp: "+92 300 0000000",
+            email: "faizrasool.work@gmail.com",
+            phone: "+92 300 0000000",
+            location: "Available Worldwide (Remote & Local)"
+        };
+        /* ===================================================================
+           رابطہ کی معلومات کی سیٹنگ یہاں ختم ہوتی ہے
+           =================================================================== */
+
+        /* ===================================================================
+           2. پروجیکٹس کی تصاویر بنانے والا فنکشن یہاں سے شروع ہوتا ہے
+           یہ فنکشن ہر پروجیکٹ کارڈ کے لیے صاف اور خوبصورت سنہری گرافکس بناتا ہے
+           =================================================================== */
+        function createProjectArtwork(labelTop, mainTitle, subLabel) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+                    <defs>
+                        <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#16161D"/>
+                            <stop offset="100%" stop-color="#09090B"/>
+                        </linearGradient>
+                        <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#F5D061"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#AA771C"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="480" fill="url(#gBg)"/>
+                    <rect x="28" y="28" width="744" height="424" rx="22" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-opacity="0.45"/>
+                    <circle cx="680" cy="110" r="140" fill="url(#gGold)" fill-opacity="0.08"/>
+                    <circle cx="120" cy="390" r="110" fill="url(#gGold)" fill-opacity="0.06"/>
+                    <rect x="64" y="68" width="240" height="34" rx="17" fill="url(#gGold)" fill-opacity="0.16" stroke="url(#gGold)" stroke-width="1"/>
+                    <text x="184" y="90" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#F5D061" text-anchor="middle">${labelTop}</text>
+                    <text x="64" y="215" font-family="Georgia, serif" font-size="36" font-weight="bold" fill="#FFFFFF">${mainTitle}</text>
+                    <text x="64" y="262" font-family="Arial, sans-serif" font-size="19" fill="#D4AF37">${subLabel}</text>
+                    <rect x="64" y="320" width="672" height="72" rx="14" fill="#121216" stroke="url(#gGold)" stroke-width="1" stroke-opacity="0.35"/>
+                    <circle cx="102" cy="356" r="14" fill="url(#gGold)"/>
+                    <rect x="134" y="344" width="220" height="10" rx="5" fill="#F5D061" fill-opacity="0.7"/>
+                    <rect x="134" y="362" width="150" height="8" rx="4" fill="#A1A1AA" fill-opacity="0.5"/>
+                    <rect x="580" y="340" width="126" height="32" rx="10" fill="url(#gGold)"/>
+                    <text x="643" y="361" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#09090B" text-anchor="middle">FAIZ RASOOL</text>
+                </svg>
+            `;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+        /* ===================================================================
+           پروجیکٹس کی تصاویر بنانے والا فنکشن یہاں ختم ہوتا ہے
+           =================================================================== */
+
+        /* ===================================================================
+           3. پورٹ فولیو پروجیکٹس کی فہرست یہاں سے شروع ہوتی ہے
+           اپنے کام کی اصل تصویر لگانے کے لیے "image" کے آگے اپنی تصویر کا لنک یا فائل کا نام لکھیں
+           =================================================================== */
+        const PORTFOLIO_PROJECTS = [
+            {
+                id: "proj-1",
+                category: "ai",
+                badge: "AI Creation",
+                title: "AI Commercial Art & Brand Visuals",
+                desc: "High-resolution generative AI artwork, luxury product mockups, and commercial visual assets designed for modern brands.",
+                image: createProjectArtwork("AI STUDIO SHOWCASE", "AI Commercial Visuals", "Generative Art • Product Renders • Brand Concepts")
+            },
+            {
+                id: "proj-2",
+                category: "apps",
+                badge: "Offline App • Pharmacy",
+                title: "Offline Pharmacy Inventory & Billing App",
+                desc: "Complete 100% offline pharmacy inventory and POS billing software featuring medicine batch tracking, expiry alerts, and instant receipt printing.",
+                image: createProjectArtwork("OFFLINE PHARMACY APP", "Pharmacy Inventory & POS", "Batch & Expiry Alerts • Zero Internet Required")
+            },
+            {
+                id: "proj-3",
+                category: "apps",
+                badge: "Offline App • Retail Shop",
+                title: "Offline Retail & General Shop Inventory App",
+                desc: "Fast offline inventory and sales management app for retail shops — tracks daily sales, supplier ledgers, low-stock alerts, and profit reports.",
+                image: createProjectArtwork("OFFLINE SHOP SOFTWARE", "Retail Shop Inventory App", "Barcode Billing • Stock Control • Profit Reports")
+            },
+            {
+                id: "proj-4",
+                category: "websites",
+                badge: "Web Design & Dev",
+                title: "Modern Corporate & Business Website",
+                desc: "Responsive, high-converting business website built with clean luxury UI, fast loading performance, and mobile-first layout.",
+                image: createProjectArtwork("WEB DEVELOPMENT", "Corporate & Storefront Web", "Responsive UI • Fast Speed • Modern Design")
+            },
+            {
+                id: "proj-5",
+                category: "graphics",
+                badge: "Social Posters & Graphics",
+                title: "Social Media Marketing Poster Campaign",
+                desc: "High-impact promotional posters, digital ad banners, and brand identity graphics created for Instagram, Facebook, and WhatsApp.",
+                image: createProjectArtwork("GRAPHIC DESIGN", "Social Media Poster Pack", "Promotional Flyers • Brand Identity • Ad Banners")
+            },
+            {
+                id: "proj-6",
+                category: "excel",
+                badge: "Excel Automation",
+                title: "Automated Excel Inventory & Financial Dashboard",
+                desc: "Smart Excel workbook with automated formulas, dynamic charts, stock ledgers, and one-click invoice summaries.",
+                image: createProjectArtwork("EXCEL SOLUTIONS", "Automated Stock & Accounts", "Dynamic Formulas • Sales Dashboards • Ledgers")
+            }
+        ];
+        /* ===================================================================
+           پورٹ فولیو پروجیکٹس کی فہرست یہاں ختم ہوتی ہے
+           =================================================================== */
+
+        /* ===================================================================
+           4. ابتدائی کسٹمر ریویوز کا ڈیٹا یہاں سے شروع ہوتا ہے
+           =================================================================== */
+        const DEFAULT_REVIEWS = [
+            {
+                id: "rev-1",
+                name: "Dr. Aamir Khan (LifeCare Pharmacy)",
+                service: "Offline Pharmacy Inventory App",
+                rating: 5,
+                comment: "Faiz Rasool built an outstanding offline inventory app for our pharmacy. It runs super fast without internet and alerts us automatically before medicines expire.",
+                date: "2 days ago"
+            },
+            {
+                id: "rev-2",
+                name: "Waseem Ahmed (Trendz Retail Store)",
+                service: "Social Poster & Graphic Design",
+                rating: 5,
+                comment: "The AI visuals and social media posters he designed gave our store a truly premium look. Highly recommended for creative and reliable work.",
+                date: "1 week ago"
+            },
+            {
+                id: "rev-3",
+                name: "Daniel Brooks",
+                service: "Excel Solutions",
+                rating: 5,
+                comment: "Automated our entire monthly inventory and sales reporting in Excel. Clean layout, zero errors, and delivered right on schedule.",
+                date: "2 weeks ago"
+            }
+        ];
+        /* ===================================================================
+           ابتدائی کسٹمر ریویوز کا ڈیٹا یہاں ختم ہوتا ہے
+           =================================================================== */
+
+        /* ===================================================================
+           5. ویب سائٹ لوڈ ہونے پر تمام فنکشنز چلانے والا کوڈ یہاں سے شروع ہوتا ہے
+           =================================================================== */
+        document.addEventListener("DOMContentLoaded", function () {
+            let reviewsList = loadReviewsSafely();
+
+            // رابطہ کی معلومات کو تمام لنکس پر لگانا
+            applyContactLinks();
+
+            // شروع میں تمام پروجیکٹس دکھانا
+            renderProjects("all");
+
+            // کسٹمر ریویوز دکھانا
+            renderReviews(reviewsList);
+
+            // کیٹیگری فلٹر ٹیبز کے کلک ایونٹس لگانا
+            const tabButtons = document.querySelectorAll(".filter-tab");
+            tabButtons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const selectedCat = btn.getAttribute("data-category");
+                    setActiveTab(selectedCat);
+                    renderProjects(selectedCat);
+                });
+            });
+
+            // سروس کارڈ پر کلک کرنے سے متعلقہ پورٹ فولیو ٹیب کھولنا
+            const serviceCards = document.querySelectorAll(".service-card");
+            serviceCards.forEach(function (card) {
+                card.addEventListener("click", function () {
+                    const targetCat = card.getAttribute("data-jump-category");
+                    setActiveTab(targetCat);
+                    renderProjects(targetCat);
+                    const portfolioEl = document.getElementById("portfolio");
+                    if (portfolioEl) {
+                        portfolioEl.scrollIntoView({ behavior: "smooth" });
+                    }
+                });
+            });
+
+            // اسٹار ریٹنگ بٹنوں کے کلک ایونٹس لگانا
+            const starButtons = document.querySelectorAll(".star-btn");
+            starButtons.forEach(function (starBtn) {
+                starBtn.addEventListener("click", function () {
+                    const val = parseInt(starBtn.getAttribute("data-value"), 10);
+                    updateStarSelector(val);
+                });
+            });
+
+            // کسٹمر ریویو فارم جمع کرانے کا کوڈ
+            const reviewForm = document.getElementById("review-form");
+            if (reviewForm) {
+                reviewForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const nameInput = document.getElementById("reviewer-name");
+                    const serviceInput = document.getElementById("reviewer-service");
+                    const ratingInput = document.getElementById("selected-rating");
+                    const commentInput = document.getElementById("reviewer-comment");
+
+                    const newReview = {
+                        id: "rev-" + Date.now(),
+                        name: nameInput.value.trim(),
+                        service: serviceInput.value,
+                        rating: parseInt(ratingInput.value, 10) || 5,
+                        comment: commentInput.value.trim(),
+                        date: "Just Now"
+                    };
+
+                    reviewsList.unshift(newReview);
+                    saveReviewsSafely(reviewsList);
+                    renderReviews(reviewsList);
+                    reviewForm.reset();
+                    updateStarSelector(5);
+                    showToast("Thank you! Your review and star rating have been posted.");
+                });
+            }
+
+            // پاپ اپ (Modal) بند کرنے کا کوڈ
+            const modalBackdrop = document.getElementById("project-modal");
+            const modalCloseBtn = document.getElementById("modal-close-btn");
+            const modalOrderBtn = document.getElementById("modal-order-btn");
+
+            if (modalCloseBtn) {
+                modalCloseBtn.addEventListener("click", closeProjectModal);
+            }
+            if (modalOrderBtn) {
+                modalOrderBtn.addEventListener("click", closeProjectModal);
+            }
+            if (modalBackdrop) {
+                modalBackdrop.addEventListener("click", function (e) {
+                    if (e.target === modalBackdrop) {
+                        closeProjectModal();
+                    }
+                });
+            }
+        });
+        /* ===================================================================
+           ویب سائٹ لوڈ ہونے پر تمام فنکشنز چلانے والا کوڈ یہاں ختم ہوتا ہے
+           =================================================================== */
+
+        /* ===================================================================
+           6. مددگار فنکشنز (Helper Functions) یہاں سے شروع ہوتے ہیں
+           =================================================================== */
+
+        // رابطہ کی معلومات کو صفحے پر لگانے والا فنکشن
+        function applyContactLinks() {
+            const cleanDigits = CONTACT_INFO.whatsapp.replace(/[^0-9]/g, "");
+            const waHref = "https://wa.me/" + cleanDigits + "?text=" + encodeURIComponent("Hello Faiz Rasool, I would like to discuss a project with you.");
+
+            const heroWa = document.getElementById("hero-whatsapp-link");
+            const cardWaLink = document.getElementById("card-whatsapp-link");
+            const cardWaText = document.getElementById("card-whatsapp-text");
+            const cardEmailLink = document.getElementById("card-email-link");
+            const cardEmailText = document.getElementById("card-email-text");
+            const cardPhoneLink = document.getElementById("card-phone-link");
+            const cardPhoneText = document.getElementById("card-phone-text");
+            const cardLocationText = document.getElementById("card-location-text");
+
+            if (heroWa) {
+                heroWa.href = waHref;
+                heroWa.target = "_blank";
+            }
+            if (cardWaLink) cardWaLink.href = waHref;
+            if (cardWaText) cardWaText.textContent = CONTACT_INFO.whatsapp;
+            if (cardEmailLink) cardEmailLink.href = "mailto:" + CONTACT_INFO.email;
+            if (cardEmailText) cardEmailText.textContent = CONTACT_INFO.email;
+            if (cardPhoneLink) cardPhoneLink.href = "tel:" + CONTACT_INFO.phone.replace(/\s+/g, "");
+            if (cardPhoneText) cardPhoneText.textContent = CONTACT_INFO.phone;
+            if (cardLocationText) cardLocationText.textContent = CONTACT_INFO.location;
+        }
+
+        // فعال ٹیب (Active Tab) کو سنہری رنگ دینے والا فنکشن
+        function setActiveTab(category) {
+            const tabButtons = document.querySelectorAll(".filter-tab");
+            tabButtons.forEach(function (btn) {
+                if (btn.getAttribute("data-category") === category) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+        }
+
+        // پروجیکٹ کارڈز اسکرین پر دکھانے والا فنکشن
+        function renderProjects(category) {
+            const grid = document.getElementById("projects-grid");
+            if (!grid) return;
+
+            const filtered = category === "all"
+                ? PORTFOLIO_PROJECTS
+                : PORTFOLIO_PROJECTS.filter(function (p) { return p.category === category; });
+
+            grid.innerHTML = "";
+
+            filtered.forEach(function (project) {
+                const card = document.createElement("div");
+                card.className = "project-card";
+                card.innerHTML = `
+                    <div>
+                        <div class="project-thumb">
+                            <img src="${project.image}" alt="${escapeHtml(project.title)}">
+                            <span class="project-badge">${escapeHtml(project.badge)}</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                            <p class="project-desc">${escapeHtml(project.desc)}</p>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span>View Full Preview</span>
+                        <span>→</span>
+                    </div>
+                `;
+                card.addEventListener("click", function () {
+                    openProjectModal(project);
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        // پروجیکٹ کی بڑی تصویر والا پاپ اپ کھولنے کا فنکشن
+        function openProjectModal(project) {
+            const modal = document.getElementById("project-modal");
+            document.getElementById("modal-img").src = project.image;
+            document.getElementById("modal-badge").textContent = project.badge;
+            document.getElementById("modal-title").textContent = project.title;
+            document.getElementById("modal-desc").textContent = project.desc;
+            if (modal) modal.classList.add("open");
+        }
+
+        // پروجیکٹ پاپ اپ بند کرنے کا فنکشن
+        function closeProjectModal() {
+            const modal = document.getElementById("project-modal");
+            if (modal) modal.classList.remove("open");
+        }
+
+        // اسٹار ریٹنگ اپڈیٹ کرنے والا فنکشن
+        function updateStarSelector(ratingValue) {
+            const hiddenInput = document.getElementById("selected-rating");
+            const labelSpan = document.getElementById("star-label");
+            const labels = {
+                1: "1.0 (Fair)",
+                2: "2.0 (Good)",
+                3: "3.0 (Very Good)",
+                4: "4.0 (Great)",
+                5: "5.0 (Excellent)"
+            };
+
+            if (hiddenInput) hiddenInput.value = ratingValue;
+            if (labelSpan) labelSpan.textContent = labels[ratingValue] || "5.0 (Excellent)";
+
+            document.querySelectorAll(".star-btn").forEach(function (btn) {
+                const starNum = parseInt(btn.getAttribute("data-value"), 10);
+                if (starNum <= ratingValue) {
+                    btn.classList.remove("inactive");
+                } else {
+                    btn.classList.add("inactive");
+                }
+            });
+        }
+
+        // کسٹمر ریویوز اسکرین پر دکھانے والا فنکشن
+        function renderReviews(reviews) {
+            const listContainer = document.getElementById("reviews-list");
+            const avgDisplay = document.getElementById("avg-rating-number");
+            const heroBadge = document.getElementById("hero-rating-badge");
+            const countText = document.getElementById("review-count-text");
+
+            if (!listContainer) return;
+
+            const total = reviews.length;
+            const sum = reviews.reduce(function (acc, item) { return acc + item.rating; }, 0);
+            const avg = total > 0 ? (sum / total).toFixed(1) : "5.0";
+
+            if (avgDisplay) avgDisplay.textContent = avg;
+            if (heroBadge) heroBadge.textContent = avg + " ★";
+            if (countText) countText.textContent = "Based on " + total + " verified client reviews";
+
+            listContainer.innerHTML = "";
+
+            reviews.forEach(function (rev) {
+                const filledStars = "★".repeat(rev.rating);
+                const emptyStars = "☆".repeat(5 - rev.rating);
+
+                const card = document.createElement("div");
+                card.className = "review-card";
+                card.innerHTML = `
+                    <div class="review-top">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">${escapeHtml(rev.name.charAt(0).toUpperCase())}</div>
+                            <div>
+                                <div style="font-size: 14px; font-weight: 800; color: #FFFFFF;">${escapeHtml(rev.name)}</div>
+                                <div style="font-size: 11.5px; font-weight: 600; color: var(--gold-primary);">${escapeHtml(rev.service)}</div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="review-stars">${filledStars}<span style="color: #52525B;">${emptyStars}</span></div>
+                            <div style="font-size: 11px; color: var(--text-muted);">${escapeHtml(rev.date)}</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"${escapeHtml(rev.comment)}"</p>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // محفوظ طریقے سے ریویوز لوڈ اور سیو کرنے والے فنکشنز
+        function loadReviewsSafely() {
+            try {
+                const saved = localStorage.getItem("faiz_rasool_reviews_v1");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                }
+            } catch (err) {
+                // اگر براؤزر اسٹوریج دستیاب نہ ہو تو ڈیفالٹ ریویوز استعمال کریں
+            }
+            return DEFAULT_REVIEWS.slice();
+        }
+
+        function saveReviewsSafely(list) {
+            try {
+                localStorage.setItem("faiz_rasool_reviews_v1", JSON.stringify(list));
+            } catch (err) {
+                // اسٹوریج کی خرابی کو نظر انداز کریں
+            }
+        }
+
+        // نوٹیفکیشن پیغام دکھانے والا فنکشن
+        function showToast(msg) {
+            const toast = document.getElementById("toast-notification");
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(function () {
+                toast.classList.remove("show");
+            }, 3400);
+        }
+
+        // محفوظ ٹیکسٹ کنورژن فنکشن
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+        /* ===================================================================
+           مددگار فنکشنز (Helper Functions) یہاں ختم ہوتے ہیں
+           =================================================================== */
+    </script>
+    <!-- =====================================================================
+         جاوا اسکرپٹ (JavaScript) کوڈ یہاں ختم ہوتا ہے
+         ===================================================================== -->
+
+</body>
+<!-- =========================================================================
+     باڈی سیکشن یہاں ختم ہوتا ہے
+     ========================================================================= -->
+</html>
